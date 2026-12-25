@@ -1,0 +1,17 @@
+# Android / Gradle build outputs
+TreasureCatcherAndroid/.gradle/
+TreasureCatcherAndroid/build/
+TreasureCatcherAndroid/app/build/
+TreasureCatcherAndroid/local.properties
+TreasureCatcherAndroid/.idea/
+*.iml
+
+# Keystores & secrets (keep signing keys private)
+*.jks
+*.keystore
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

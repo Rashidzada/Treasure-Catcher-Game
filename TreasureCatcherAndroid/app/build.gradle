@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rashidzada.treasurecatcher'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.rashidzada.treasurecatcher"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("treasurecatcher-release.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword "treasurecatcher"
+                keyAlias "rashidzada"
+                keyPassword "treasurecatcher"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig file("treasurecatcher-release.jks").exists() ? signingConfigs.release : signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Pure Android SDK implementation: ultra-fast startup, tiny APK size, zero third-party crashes.
+}
