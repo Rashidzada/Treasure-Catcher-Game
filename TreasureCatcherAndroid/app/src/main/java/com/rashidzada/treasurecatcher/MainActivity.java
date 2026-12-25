@@ -98,6 +98,11 @@ public class MainActivity extends Activity implements GameView.HostCallbacks {
         });
     }
 
+    @Override
+    public void closeGame() {
+        runOnUiThread(this::finishAffinity);
+    }
+
     private void applyFullscreen() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);

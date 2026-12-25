@@ -23,6 +23,7 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
     public interface HostCallbacks {
         void openDeveloperDialer(String phone);
         void copyDeveloperPhone(String phone);
+        void closeGame();
     }
 
     private final HostCallbacks callbacks;
@@ -1097,6 +1098,14 @@ public final class GameView extends SurfaceView implements SurfaceHolder.Callbac
             clearControlPointers();
             soundEngine.setGameplayMusicActive(false);
             screenState = GameModels.ScreenState.HOME;
+            return;
+        }
+        if ("app_exit".equals(id)) {
+            clearControlPointers();
+            soundEngine.setGameplayMusicActive(false);
+            if (callbacks != null) {
+                callbacks.closeGame();
+            }
             return;
         }
 

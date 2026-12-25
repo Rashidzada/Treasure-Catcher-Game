@@ -268,6 +268,15 @@ public final class UiOverlayRenderer {
         c.restore();
         drawText(c, String.valueOf(storage.getCoins()), w - sidePad - 14f * dp, topPad + 25f * dp, 16f * dp, 0xFFFDE047, Paint.Align.RIGHT, true);
 
+        // Sleek Exit Game Pill (Top-Right below Coins)
+        float exitW = 76f * dp;
+        float exitH = 26f * dp;
+        float exitL = w - sidePad - exitW;
+        float exitT = topPad + 44f * dp;
+        drawArcadeButton(c, exitL, exitT, w - sidePad, exitT + exitH,
+                "✕ EXIT", 0xFFEF4444, 0xFFB91C1C, Color.WHITE, dp, 10.5f * dp, false);
+        addButton("app_exit", exitL - 4f * dp, exitT - 4f * dp, w - sidePad + 4f * dp, exitT + exitH + 4f * dp);
+
         // Animated Emblem + Title
         float titleY = h * 0.165f;
         float bob = (float) Math.sin(time * 3.0f) * 5f * dp;
@@ -367,7 +376,7 @@ public final class UiOverlayRenderer {
         c.drawRect(0, 0, w, h, fillPaint);
 
         float cardW = Math.min(w - 40f * dp, 310f * dp);
-        float cardH = 310f * dp;
+        float cardH = 368f * dp;
         float cl = (w - cardW) * 0.5f;
         float ct = (h - cardH) * 0.5f;
 
@@ -376,23 +385,27 @@ public final class UiOverlayRenderer {
 
         float btnL = cl + 22f * dp;
         float btnR = cl + cardW - 22f * dp;
-        float y = ct + 66f * dp;
+        float y = ct + 64f * dp;
 
         drawArcadeButton(c, btnL, y, btnR, y + 48f * dp, "▶  RESUME", 0xFF22C55E, 0xFF15803D, Color.WHITE, dp, 16f * dp, false);
         addButton("pause_resume", btnL, y, btnR, y + 48f * dp);
 
-        y += 60f * dp;
+        y += 58f * dp;
         drawArcadeButton(c, btnL, y, btnR, y + 46f * dp, "↻  RESTART", 0xFFFBBF24, 0xFFB45309, 0xFF451A03, dp, 15.5f * dp, false);
         addButton("pause_restart", btnL, y, btnR, y + 46f * dp);
 
-        y += 58f * dp;
+        y += 56f * dp;
         String soundLabel = "SOUND: " + (storage.isSoundFxEnabled() ? "ON" : "OFF");
         drawArcadeButton(c, btnL, y, btnR, y + 44f * dp, soundLabel, 0xFF3B82F6, 0xFF1D4ED8, Color.WHITE, dp, 14f * dp, false);
         addButton("pause_sound", btnL, y, btnR, y + 44f * dp);
 
-        y += 56f * dp;
+        y += 54f * dp;
         drawArcadeButton(c, btnL, y, btnR, y + 42f * dp, "HOME MENU", 0xFF64748B, 0xFF334155, Color.WHITE, dp, 14f * dp, false);
         addButton("pause_home", btnL, y, btnR, y + 42f * dp);
+
+        y += 54f * dp;
+        drawArcadeButton(c, btnL, y, btnR, y + 44f * dp, "✕  CLOSE GAME", 0xFFEF4444, 0xFFB91C1C, Color.WHITE, dp, 14.5f * dp, false);
+        addButton("app_exit", btnL, y, btnR, y + 44f * dp);
     }
 
     // =========================================================================
@@ -473,16 +486,23 @@ public final class UiOverlayRenderer {
                 "↻  PLAY AGAIN", 0xFFFBBF24, 0xFFB45309, 0xFF451A03, dp, 18.5f * dp, false);
         addButton("over_replay", boxL, playT, boxR, playT + 52f * dp);
 
-        // Outfits & Home Buttons
+        // Outfits, Home & Close Game Buttons
         float subT = playT + 62f * dp;
-        float halfW = (boxR - boxL - 10f * dp) * 0.5f;
-        drawArcadeButton(c, boxL, subT, boxL + halfW, subT + 42f * dp,
-                "OUTFITS", 0xFF8B5CF6, 0xFF5B21B6, Color.WHITE, dp, 13.5f * dp, false);
-        addButton("over_shop", boxL, subT, boxL + halfW, subT + 42f * dp);
+        float btnGap = 8f * dp;
+        float thirdW = (boxR - boxL - btnGap * 2f) / 3f;
+        drawArcadeButton(c, boxL, subT, boxL + thirdW, subT + 42f * dp,
+                "OUTFITS", 0xFF8B5CF6, 0xFF5B21B6, Color.WHITE, dp, 12f * dp, false);
+        addButton("over_shop", boxL, subT, boxL + thirdW, subT + 42f * dp);
 
-        drawArcadeButton(c, boxL + halfW + 10f * dp, subT, boxR, subT + 42f * dp,
-                "HOME", 0xFF3B82F6, 0xFF1D4ED8, Color.WHITE, dp, 13.5f * dp, false);
-        addButton("over_home", boxL + halfW + 10f * dp, subT, boxR, subT + 42f * dp);
+        float homeL = boxL + thirdW + btnGap;
+        drawArcadeButton(c, homeL, subT, homeL + thirdW, subT + 42f * dp,
+                "HOME", 0xFF3B82F6, 0xFF1D4ED8, Color.WHITE, dp, 12f * dp, false);
+        addButton("over_home", homeL, subT, homeL + thirdW, subT + 42f * dp);
+
+        float exitL = homeL + thirdW + btnGap;
+        drawArcadeButton(c, exitL, subT, boxR, subT + 42f * dp,
+                "✕ EXIT", 0xFFEF4444, 0xFFB91C1C, Color.WHITE, dp, 12f * dp, false);
+        addButton("app_exit", exitL, subT, boxR, subT + 42f * dp);
 
         // Developer Credit at Footer of Game Over Card
         drawText(c, GameModels.DEV_CREDIT_LINE + " • " + GameModels.DEV_PHONE,
